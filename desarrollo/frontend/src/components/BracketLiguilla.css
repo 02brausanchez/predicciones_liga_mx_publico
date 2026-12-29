@@ -1,0 +1,211 @@
+.bracket-scroll {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding: 0 0 0.65rem;
+  scrollbar-color: rgb(100 116 139) rgb(226 232 240);
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bracket-scroll::-webkit-scrollbar {
+  height: 0.65rem;
+}
+
+.bracket-scroll::-webkit-scrollbar-track {
+  border-radius: 9999px;
+  background: rgb(226 232 240);
+}
+
+.bracket-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid rgb(226 232 240);
+  border-radius: 9999px;
+  background: rgb(100 116 139);
+}
+
+.bracket-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(51 65 85);
+}
+
+/* Anchos mínimos por columna: el contenedor hace scroll horizontal en lugar
+   de recortar los nombres de los clubes a una sola letra. La Final reserva
+   espacio extra para las columnas T.E. y PEN. */
+.bracket-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(19rem, 1fr)
+    minmax(19rem, 1fr)
+    minmax(24rem, 1.2fr)
+    minmax(13rem, 0.8fr);
+  grid-template-rows: auto repeat(4, minmax(7rem, auto));
+  gap: 0.75rem;
+  min-width: 78rem;
+}
+
+.bracket-champion {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.bracket-champion-name {
+  font-size: 1.15rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.bracket-champion-detail {
+  color: rgb(71 85 105);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.bracket-champion-trophy {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.bracket-heading {
+  align-self: center;
+  color: rgb(71 85 105);
+  font-size: 0.875rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.bracket-match-card {
+  align-self: center;
+  position: relative;
+  border: 1px solid rgb(226 232 240);
+  border-radius: 0.875rem;
+  background: rgb(248 250 252);
+  padding: 0.5rem;
+}
+
+.bracket-score-heading,
+.bracket-team-score-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) repeat(var(--score-columns, 3), 2.4rem);
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bracket-score-heading {
+  margin-bottom: 0.25rem;
+  color: rgb(100 116 139);
+  font-size: 0.58rem;
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.bracket-team-score-row {
+  min-height: 2.6rem;
+  border-top: 1px solid rgb(226 232 240);
+  font-size: 0.75rem;
+}
+
+.bracket-team-score-row--advancing {
+  color: rgb(6 95 70);
+  font-weight: 900;
+}
+
+.bracket-team-info {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.bracket-position {
+  width: 1.15rem;
+  flex: 0 0 1.15rem;
+  color: rgb(100 116 139);
+  font-size: 0.58rem;
+  text-align: right;
+}
+
+/* Hasta dos líneas: nunca se recorta el nombre a una inicial. */
+.bracket-team-name {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.bracket-penalty-score {
+  color: rgb(146 64 14);
+  font-weight: 900;
+}
+
+.bracket-score-cell {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.bracket-global-score {
+  font-weight: 900;
+}
+
+.bracket-match-card--round-0::after,
+.bracket-match-card--round-1::after {
+  position: absolute;
+  top: 50%;
+  right: -0.75rem;
+  width: 0.75rem;
+  border-top: 1px solid rgb(148 163 184);
+  content: "";
+}
+
+.dark .bracket-heading,
+.dark .bracket-champion-detail {
+  color: rgb(203 213 225);
+}
+
+.dark .bracket-penalty-score {
+  color: rgb(252 211 77);
+}
+
+.dark .bracket-match-card {
+  border-color: rgb(51 65 85);
+  background: rgb(15 23 42);
+}
+
+.dark .bracket-score-heading,
+.dark .bracket-position {
+  color: rgb(148 163 184);
+}
+
+.dark .bracket-team-score-row {
+  border-color: rgb(51 65 85);
+}
+
+.dark .bracket-team-score-row--advancing {
+  color: rgb(110 231 183);
+}
+
+.dark .bracket-match-card--round-0::after,
+.dark .bracket-match-card--round-1::after {
+  border-color: rgb(71 85 105);
+}
+
+.dark .bracket-scroll {
+  scrollbar-color: rgb(100 116 139) rgb(30 41 59);
+}
+
+.dark .bracket-scroll::-webkit-scrollbar-track,
+.dark .bracket-scroll::-webkit-scrollbar-thumb {
+  border-color: rgb(30 41 59);
+  background: rgb(51 65 85);
+}
+
+.dark .bracket-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(100 116 139);
+}

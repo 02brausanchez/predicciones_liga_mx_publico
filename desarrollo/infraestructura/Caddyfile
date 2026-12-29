@@ -1,0 +1,35 @@
+{$APP_DOMAIN:localhost} {
+	# SEC-09: ninguna petición legítima de la app supera unos KB.
+	request_body {
+		max_size 1MB
+	}
+
+	# SEC-05: cabeceras de seguridad para la SPA y la API.
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		# CSP en modo informe: revisa la consola del navegador y, sin violaciones,
+		# cambia el nombre a Content-Security-Policy. El hash corresponde al script
+		# inline del tema en frontend/index.html (recalcúlalo si ese script cambia).
+		Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'sha256-PEb3gXQivCxVuuzi22dMJFEBMuB2u6Rw0nTMrf6E97k='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		-Server
+		-Via
+		-X-Powered-By
+	}
+
+	# HSTS solo con dominio real: en localhost afectaría a otros servicios http://localhost.
+	@hsts not host localhost 127.0.0.1
+	header @hsts Strict-Transport-Security "max-age=31536000"
+
+	handle /api/* {
+		# Alias que solo existe en la red `edge`: el backend siempre ve a Caddy
+		# desde la subred de confianza de FORWARDED_ALLOW_IPS (SEC-03).
+		reverse_proxy backend-edge:8000
+	}
+
+	handle {
+		reverse_proxy frontend:80
+	}
+}

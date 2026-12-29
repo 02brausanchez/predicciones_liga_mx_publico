@@ -1,0 +1,110 @@
+[
+  {
+    "slug": "atlas",
+    "name": "Atlas",
+    "filename": "atlas-logo-footylogos.png",
+    "sha256": "0fac0a1f40ebb864f22596af530f121868262826e8463afb6efbb59cb5dae096"
+  },
+  {
+    "slug": "atletico-san-luis",
+    "name": "Atlético San Luis",
+    "filename": "atletico-san-luis-logo-footylogos.png",
+    "sha256": "896abd055762a289e9950357c171c171934052d1e94eeaadc7bf34f483a4432c"
+  },
+  {
+    "slug": "cd-guadalajara",
+    "name": "Chivas Guadalajara",
+    "filename": "cd-guadalajara-logo-footylogos.png",
+    "sha256": "3a784f741a91f22077738972ad41cb0af1a324cd538290e1dcbd11a58057643c"
+  },
+  {
+    "slug": "club-america",
+    "name": "Club América",
+    "filename": "club-america-logo-footylogos.png",
+    "sha256": "fdb99b4d5cadd87fb943ff7d6789ca87bf2731cd895f9ea230259b79b1600b70"
+  },
+  {
+    "slug": "club-leon",
+    "name": "Club León",
+    "filename": "club-leon-logo-footylogos.png",
+    "sha256": "e9adde579e6ebe68b7b7659558d8b54d9aee63ab4fbe62d802e35a5bab773b5e"
+  },
+  {
+    "slug": "club-tijuana",
+    "name": "Club Tijuana (Los Xolos)",
+    "filename": "club-tijuana-logo-footylogos.png",
+    "sha256": "f843095fcf780a54b4fb1ec42e2155fc42338832cf229f49e01e1d4fea8efcc1"
+  },
+  {
+    "slug": "cruz-azul",
+    "name": "Cruz Azul",
+    "filename": "cruz-azul-logo-footylogos.png",
+    "sha256": "d374f38be8633b9c768fc31a6477bdbee29419a44be8bd05840eb4d23b0660e2"
+  },
+  {
+    "slug": "fc-juarez",
+    "name": "FC Juárez",
+    "filename": "fc-juarez-logo-footylogos.png",
+    "sha256": "336c0ad5ee421623023666eb2ccc18d566e0b25552d83210b6409ef56bdfd1be"
+  },
+  {
+    "slug": "monterrey",
+    "name": "Monterrey",
+    "filename": "monterrey-logo-footylogos.png",
+    "sha256": "18b9f29cc3cc0876376e66e3b6784e7169d614f3bce13c4563dddc9bfd283251"
+  },
+  {
+    "slug": "necaxa",
+    "name": "Necaxa",
+    "filename": "necaxa-logo-footylogos.png",
+    "sha256": "c956a609482df2ec93679664e0cb56dfc886f423d9bfde9a0581593370e3f2d3"
+  },
+  {
+    "slug": "pachuca",
+    "name": "Pachuca",
+    "filename": "pachuca-logo-footylogos.png",
+    "sha256": "d8c32a26030aa1427d76750155fc47ce594d97ed9a5e0bcfa0767a48267a5406"
+  },
+  {
+    "slug": "puebla",
+    "name": "Puebla",
+    "filename": "puebla-logo-footylogos.png",
+    "sha256": "486b937abe88a641ddf27600f8a3d888af43da6836198f2cd615bb72ff67374b"
+  },
+  {
+    "slug": "pumas-unam",
+    "name": "Pumas UNAM",
+    "filename": "pumas-unam-logo-footylogos.png",
+    "sha256": "ab701d8dce9f5df148081f13557fd40956bb836c0eba1602df230c68a489e0cb"
+  },
+  {
+    "slug": "queretaro-fc",
+    "name": "Querétaro FC",
+    "filename": "queretaro-fc-logo-footylogos.png",
+    "sha256": "12c75c84502f2872fa0a7fa4756ff1a75d01a42e5979400965d06f70d78812bd"
+  },
+  {
+    "slug": "santos-laguna",
+    "name": "Santos Laguna",
+    "filename": "santos-laguna-logo-footylogos.png",
+    "sha256": "1cba058004ea556c6aafd1447e8f1979ce2d7fcb5b946bc2479b6dbf78481f58"
+  },
+  {
+    "slug": "tigres-uanl",
+    "name": "Tigres UANL",
+    "filename": "tigres-uanl-logo-footylogos.png",
+    "sha256": "3444dcf2406dd0b5b44cd2da223b2be11cbee03982fbc826ecfe9798c0339be6"
+  },
+  {
+    "slug": "toluca",
+    "name": "Toluca",
+    "filename": "toluca-logo-footylogos.png",
+    "sha256": "a4435e9033eabeeafbaa0da2b2d58cf2e9f7af8d107badce0e4928aa28ee006b"
+  },
+  {
+    "slug": "atlante",
+    "name": "Atlante",
+    "filename": "atlante-logo-footylogos.png",
+    "sha256": "1ae57ef8d95800204491ae79a3ad892a3c9277136c784fe292b1940f9eee3879"
+  }
+]

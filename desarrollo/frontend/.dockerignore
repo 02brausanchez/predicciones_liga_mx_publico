@@ -1,0 +1,7 @@
+# La imagen instala dependencias con `npm ci` y compila desde cero: no copiar
+# artefactos del host que podrían sobrescribirlos o dejar un build obsoleto.
+node_modules
+dist
+coverage
+.vite
+*.tsbuildinfo

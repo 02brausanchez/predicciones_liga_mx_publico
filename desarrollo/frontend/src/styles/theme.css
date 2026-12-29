@@ -1,0 +1,149 @@
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --font-display: "Montserrat", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #f4f6f9;
+  --color-card: #ffffff;
+  --color-border: #e2e8f0;
+  --color-text: #0f172a;
+  --color-text-secondary: #475569;
+  --color-accent: #1d4ed8;
+  --color-accent-secondary: #059669;
+  --color-accent-detail: #1d4ed8;
+  --color-on-accent: #ffffff;
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-badge: 9999px;
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --motion-duration: 180ms;
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--color-accent) 35%, transparent);
+  font-family: var(--font-body);
+  font-synthesis: weight;
+  text-rendering: optimizeLegibility;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+:root[data-establecimiento="los-peques"] {
+  --color-accent: #10b981;
+  --color-accent-secondary: #0ea5e9;
+  --color-accent-detail: #ec4899;
+  --color-on-accent: #0f172a;
+}
+
+:root[data-establecimiento="el-nuevo-milenio"] {
+  --color-accent: #dc2626;
+  --color-accent-secondary: #f59e0b;
+  --color-accent-detail: #16a34a;
+  --color-on-accent: #ffffff;
+}
+
+:root[data-establecimiento="personal"] {
+  --color-accent: #1d4ed8;
+  --color-accent-secondary: #059669;
+  --color-accent-detail: #1d4ed8;
+  --color-on-accent: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-bg: #0b1120;
+  --color-card: #131c31;
+  --color-border: #23304a;
+  --color-text: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.dark[data-establecimiento="los-peques"] {
+  --color-on-accent: #04130e;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+.font-display,
+.score,
+.reward-code {
+  font-family: var(--font-display);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition-property: transform, opacity;
+  transition-duration: var(--motion-duration);
+  transition-timing-function: ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.surface-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.control {
+  border-radius: var(--radius-control);
+}
+
+.badge {
+  border-radius: var(--radius-badge);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition-duration: 1ms;
+  }
+}

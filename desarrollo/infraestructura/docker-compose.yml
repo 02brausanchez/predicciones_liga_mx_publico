@@ -1,0 +1,112 @@
+# Endurecimiento (SEC-08): todos los servicios usan no-new-privileges, límite de
+# memoria y restart: unless-stopped. Solo Caddy publica puertos.
+x-hardening: &hardening
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  caddy:
+    <<: *hardening
+    image: caddy:2.11-alpine
+    env_file:
+      - ../../.env
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+      - backend
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    networks:
+      - app_internal
+      - edge
+
+  frontend:
+    <<: *hardening
+    build:
+      context: ../frontend
+      args:
+        VITE_VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+    image: predicciones-frontend:local
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+    networks:
+      - app_internal
+
+  backend:
+    <<: *hardening
+    build:
+      context: ../backend
+      target: runtime
+    # Pasa todas las variables del .env del proyecto, incluidas las credenciales deportivas.
+    env_file:
+      - ../../.env
+    environment:
+      SPORTS_API_BASE_URL: ${SPORTS_API_BASE_URL:-}
+      SPORTS_API_KEY: ${SPORTS_API_KEY:-}
+      SPORTS_API_LEAGUE_ID: ${SPORTS_API_LEAGUE_ID:-262}
+      SPORTS_API_SEASON: ${SPORTS_API_SEASON:-2026}
+      # Uvicorn (--proxy-headers) solo confía en X-Forwarded-For si la conexión
+      # llega desde esta subred: la red `edge`, por donde Caddy alcanza al backend
+      # mediante el alias `backend-edge`. Debe coincidir con networks.edge.ipam.
+      FORWARDED_ALLOW_IPS: 172.30.20.0/24
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    networks:
+      app_internal:
+      edge:
+        aliases:
+          - backend-edge
+
+  db:
+    <<: *hardening
+    image: postgres:16-alpine
+    env_file:
+      - ../../.env
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    networks:
+      - app_internal
+
+volumes:
+  pg_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  app_internal:
+    internal: true
+  edge:
+    ipam:
+      config:
+        - subnet: 172.30.20.0/24
